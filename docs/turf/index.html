@@ -180,7 +180,7 @@ button{background:#14161b;color:#d6cfbf;border-color:rgba(201,169,97,.25)}
 <body>
 <header>
   <div class="top">
-    <h1>Turf <span>Analyste</span> <small style="font-size:11px;font-weight:700">v65</small></h1>
+    <h1>Turf <span>Analyste</span> <small style="font-size:11px;font-weight:700">v66</small></h1>
     <div class="datebar"><button id="bell" aria-label="Alertes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><b id="bellN"></b></button><button id="prev" aria-label="Jour précédent">‹</button><button id="today">Auj.</button><button id="next" aria-label="Jour suivant">›</button></div>
   </div>
   <div class="status"><span id="st">Prêt</span><span id="upd"></span></div>
@@ -2323,8 +2323,9 @@ function pointsTurf(){
   allCourses().forEach(function(x){var a=x.a,c=x.c;if(!a||!a.ok||a.arrivee||!c.heureDepart||c.heureDepart<now-5*60000||!a.market)return;
     var f=a.H.filter(function(h){return h.cote}).sort(function(u,v){return u.cote-v.cote})[0];if(!f||!f.pm)return;
     var q=f.p/f.pm,it={x:x,a:a,f:f,q:q,k:key(x.r.numOfficiel,x.c.numOrdre)};
-    if(q<0.95)faux.push(it);else if(q>1.05)solides.push(it);
-    if(a.watch&&a.watch.strong)loups.push(it);
+    var att=c.specialite==='TROT_ATTELE';
+    if(q<0.95)faux.push(it);else if(q>1.05&&att)solides.push(it);
+    if(a.watch&&a.watch.strong&&att)loups.push(it);
   });
   faux.sort(function(u,v){return u.q-v.q});solides.sort(function(u,v){return v.q-u.q});
   return {faux:faux,solides:solides,loups:loups};
@@ -2649,7 +2650,7 @@ function viewJour(){
   var T=(SP.shB&&SP.shB.total)||null;
   if(T)h+='<div class="card"><div class="ttl">Fiabilité réelle depuis le '+new Date(SP.shB.depuis).toLocaleDateString('fr-FR')+'</div><div class="mk"><span>Favoris annoncés à 70 % et plus</span><b>'+T.w70+' gagnés sur '+T.n70+' (attendus '+Math.round(T.a70)+')</b></div><div class="mk"><span>Tous les favoris</span><b>'+T.fav+' sur '+T.n+' (attendus '+Math.round(T.att)+')</b></div></div>';
   // courses
-  var P=pointsTurf();h+='<h2>🏇 Courses</h2>';
+  var P=pointsTurf();h+='<h2>🏇 Courses</h2>';h+='<div class="mute" style="margin:-4px 0 8px">Sélections en <b>trot attelé uniquement</b> : c\'est la seule discipline où l\'appli a battu les cotes sur des milliers de courses. Plat et obstacle restent affichés dans Courses, pour information.</div>';
   if(!allCourses().length)h+='<div class="card mute">Programme des courses en chargement…</div>';
   else{
     if(!P.solides.length&&!P.loups.length)h+='<div class="card mute">Pas de favori solide ni de loup pour les courses à venir.</div>';
