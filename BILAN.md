@@ -1,6 +1,6 @@
 # Bilan de la bibliotheque de Yanis
 
-Mis a jour le 28/11/2026 a 17:18.
+Mis a jour le 28/11/2026 a 17:40.
 
 | | |
 |---|---|
@@ -9,9 +9,9 @@ Mis a jour le 28/11/2026 a 17:18.
 | Reunions | 24756 |
 | Courses | 169922 |
 | Partants | 2028742 |
-| Rapports | 2606084 |
-| Partants avec cote finale | 1714241 |
-| Partants avec place a l'arrivee | 1645710 |
+| Rapports | 2606121 |
+| Partants avec cote finale | 1714242 |
+| Partants avec place a l'arrivee | 1645737 |
 
 ## Courses par discipline
 
