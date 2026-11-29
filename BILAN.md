@@ -10,7 +10,7 @@ Mis a jour le 29/11/2026 a 12:53.
 | Courses | 169980 |
 | Partants | 2029395 |
 | Rapports | 2606665 |
-| Partants avec cote finale | 1714999 |
+| Partants avec cote finale | 1715000 |
 | Partants avec place a l'arrivee | 1646307 |
 
 ## Courses par discipline
