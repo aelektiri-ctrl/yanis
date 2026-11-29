@@ -1,6 +1,6 @@
 # Bilan de la bibliotheque de Yanis
 
-Mis a jour le 29/11/2026 a 14:47.
+Mis a jour le 29/11/2026 a 15:07.
 
 | | |
 |---|---|
@@ -9,9 +9,9 @@ Mis a jour le 29/11/2026 a 14:47.
 | Reunions | 24764 |
 | Courses | 169980 |
 | Partants | 2029395 |
-| Rapports | 2606957 |
-| Partants avec cote finale | 1715175 |
-| Partants avec place a l'arrivee | 1646555 |
+| Rapports | 2607021 |
+| Partants avec cote finale | 1715200 |
+| Partants avec place a l'arrivee | 1646574 |
 
 ## Courses par discipline
 
@@ -31,7 +31,7 @@ Mis a jour le 29/11/2026 a 14:47.
 | E. RAFFIN | 16431 | 2851 | 17.4 | 41.0 |
 | M. GUYON | 12589 | 1974 | 15.7 | 42.2 |
 | A. ABRIVARD | 11252 | 1837 | 16.3 | 37.1 |
-| Y. LEBOURGEOIS | 11444 | 1819 | 15.9 | 34.2 |
+| Y. LEBOURGEOIS | 11445 | 1820 | 15.9 | 34.2 |
 | M. ABRIVARD | 12692 | 1648 | 13.0 | 33.8 |
 | M. BARZALONA | 9252 | 1616 | 17.5 | 44.5 |
 | M. MOTTIER | 10627 | 1435 | 13.5 | 32.6 |
