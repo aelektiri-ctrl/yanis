@@ -1,6 +1,6 @@
 # Bilan de la bibliotheque de Yanis
 
-Mis a jour le 29/11/2026 a 14:08.
+Mis a jour le 29/11/2026 a 14:27.
 
 | | |
 |---|---|
@@ -9,9 +9,9 @@ Mis a jour le 29/11/2026 a 14:08.
 | Reunions | 24764 |
 | Courses | 169980 |
 | Partants | 2029395 |
-| Rapports | 2606847 |
-| Partants avec cote finale | 1715125 |
-| Partants avec place a l'arrivee | 1646441 |
+| Rapports | 2606912 |
+| Partants avec cote finale | 1715154 |
+| Partants avec place a l'arrivee | 1646495 |
 
 ## Courses par discipline
 
@@ -32,7 +32,7 @@ Mis a jour le 29/11/2026 a 14:08.
 | M. GUYON | 12589 | 1974 | 15.7 | 42.2 |
 | A. ABRIVARD | 11252 | 1837 | 16.3 | 37.1 |
 | Y. LEBOURGEOIS | 11444 | 1819 | 15.9 | 34.2 |
-| M. ABRIVARD | 12690 | 1648 | 13.0 | 33.9 |
+| M. ABRIVARD | 12691 | 1648 | 13.0 | 33.9 |
 | M. BARZALONA | 9252 | 1616 | 17.5 | 44.5 |
 | M. MOTTIER | 10627 | 1435 | 13.5 | 32.6 |
 | C. SOUMILLON | 8212 | 1411 | 17.2 | 44.6 |
@@ -42,4 +42,4 @@ Mis a jour le 29/11/2026 a 14:08.
 | B. ROCHARD | 10485 | 1247 | 11.9 | 33.3 |
 | J. M. BAZIRE | 4422 | 1106 | 25.0 | 46.2 |
 | PC. BOUDOT | 5723 | 1031 | 18.0 | 44.2 |
-| D. BEKAERT | 6904 | 1021 | 14.8 | 38.9 |
+| D. BEKAERT | 6905 | 1022 | 14.8 | 38.9 |
