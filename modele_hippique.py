@@ -741,8 +741,68 @@ def pronostics(p, banc):
                             "derive": round(float(r.derive_cote), 3) if pd.notna(getattr(r, "derive_cote", None)) else None}
                            for r in tri.itertuples()],
             "conseils": conseils,
+            "sure": est_sure(int(tri["num"].iloc[0]), dict(zip(course["num"], course["cote"]))),
         })
     return out
+
+
+# « Course sûre » : le n°1 Yanis est aussi le favori net du marché (cote <= 2 et deuxième cote au moins
+# deux fois plus haute). Réglé le 29/11/2026 sur les pronostics réels du 31/10 au 14/11, vérifié sur ceux
+# du 15/11 au 29/11 jamais vus : n°1 gagnant 45 % (contre 32 % pour toutes les courses), placé 75 % (contre 60 %).
+SURE_COTE_MAX = 2.0
+SURE_ECART = 2.0
+
+
+def est_sure(n1, cotes):
+    c = {int(k): float(v) for k, v in cotes.items() if v is not None and v == v and float(v) > 1}
+    if n1 not in c or len(c) < 2:
+        return False
+    tri = sorted(c.values())
+    return c[n1] == tri[0] and c[n1] <= SURE_COTE_MAX and tri[1] >= SURE_ECART * c[n1]
+
+
+def stats_sures():
+    """Le vrai score des courses sûres : pronostics figés avant le départ, comparés aux arrivées."""
+    import gzip
+    dossier = os.path.join(yanis.DOSSIER, "donnees_pronos")
+    tot = {"courses": 0, "gagne": 0, "place": 0, "jours": 0, "depuis": None}
+    for nom in sorted(os.listdir(dossier)) if os.path.isdir(dossier) else []:
+        date = nom[:10]
+        g = os.path.join(yanis.DOSSIER, "donnees", date[:4], date[5:7], f"{date}.json.gz")
+        if not nom.endswith(".json") or not os.path.exists(g):
+            continue
+        try:
+            memo = json.load(open(os.path.join(dossier, nom), encoding="utf-8"))
+            d = json.load(gzip.open(g))
+        except Exception:
+            continue
+        I = {c: i for i, c in enumerate(d["partants"]["colonnes"])}
+        arr = {}
+        for l in d["partants"]["lignes"]:
+            arr.setdefault((l[I["r"]], l[I["c"]]), {})[l[I["num"]]] = (l[I["place_arrivee"]], l[I["statut"]])
+        vu = False
+        for k, v in memo.items():
+            if not v.get("fige") or not v.get("top"):
+                continue
+            r, c = map(int, k[1:].split("C"))
+            a = arr.get((r, c))
+            if not a or not any(x[0] for x in a.values()):
+                continue
+            n1 = v["top"][0]
+            if not est_sure(n1, v.get("cotes") or {}):
+                continue
+            nb = sum(1 for x in a.values() if x[1] != "NON_PARTANT")
+            pl = a.get(n1, (None, None))[0]
+            tot["courses"] += 1
+            tot["gagne"] += int(pl == 1)
+            tot["place"] += int(bool(pl) and pl <= (2 if nb <= 7 else 3))
+            vu = True
+            tot["depuis"] = tot["depuis"] or date
+        tot["jours"] += int(vu)
+    if tot["courses"]:
+        tot["gagne_pct"] = round(tot["gagne"] / tot["courses"], 3)
+        tot["place_pct"] = round(tot["place"] / tot["courses"], 3)
+    return tot
 
 
 NOMS_DISC = {"a": "trot attelé", "m": "trot monté", "p": "plat", "h": "haies", "s": "steeple", "c": "cross"}
@@ -1021,7 +1081,7 @@ def main():
     os.makedirs(SORTIE, exist_ok=True)
     with open(os.path.join(SORTIE, "hippique_v2.json"), "w", encoding="utf-8") as f:
         json.dump({"maj": dt.datetime.now(yanis.PARIS).strftime("%d/%m/%Y %H:%M"), "banc_fait_le": banc_fait_le,
-                   "banc_essai": banc, "courses": prono, "pepite": pepite},
+                   "banc_essai": banc, "courses": prono, "pepite": pepite, "sures": stats_sures()},
                   f, ensure_ascii=False, separators=(",", ":"), default=lambda o: o.item() if hasattr(o, "item") else str(o))
     print(f"{len(prono)} courses pronostiquees. Termine en {time.time() - t0:.0f} s.")
 

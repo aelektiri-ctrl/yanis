@@ -212,7 +212,7 @@ function carteCourse(c, reu, avecReunion, enAvant) {
       <div class="titre">${avecReunion ? `R${reu.r}C${c.c} ${esc(reu.hippodrome || "")}${reu.pays && reu.pays !== "FRA" ? " 🌍" : ""} · ` : `C${c.c} · `}${esc(c.libelle)}</div>
       <div class="sous">${DISC[c.discipline] || esc(c.discipline || "")} · ${c.distance || "?"} m · ${ip.vrais} partants${ip.np ? ` <span class="badge b-np">${ip.np} non-partant${ip.np > 1 ? "s" : ""}</span>` : ""}${ip.ordre ? ` <span class="badge" style="background:#1d3550;color:#9fd0ff">2 places · ordre</span>` : ""}${nd && nd.txt === "élevé" && !c.arrivee ? ` <span class="badge" style="background:${nd.coul};color:${nd.fg}">⚠️ course piège</span>` : ""}${v?.outsiders?.length && !c.arrivee ? ` <span class="badge" style="background:#3a2020;color:#ffb0b0">🐺 ${v.outsiders.map(o => o.num).join(", ")}</span>` : ""}</div>
       ${fini ? `<div class="top">Arrivée : <b>${esc(c.arrivee.split("-").slice(0, 5).join(" - "))}</b></div>`
-             : top.length ? `<div class="top">Yanis : <b>${top.join(" - ")}</b>${values.length ? ` <span class="badge b-value">value ${values.join(", ")}</span>` : ""}</div>` : ""}
+             : top.length ? `<div class="top">Yanis : <b>${top.join(" - ")}</b>${v && v.sure ? ` <span class="badge b-ok" title="n°1 Yanis = favori net du marché">🔒 course sûre</span>` : ""}${values.length ? ` <span class="badge b-value">value ${values.join(", ")}</span>` : ""}</div>` : ""}
     </div><div class="fleche">›</div></div>`;
 }
 
@@ -222,6 +222,10 @@ function vueToutes(j) {
   toutes.sort((a, b) => (a.c.depart || "").localeCompare(b.c.depart || ""));
   const aVenir = toutes.filter(x => !x.c.arrivee), finies = toutes.filter(x => x.c.arrivee).reverse();
   let h = "";
+  const S = D.v2?.sures, estSure = x => (D.v2?.courses || []).some(v => v.sure && v.date === j.date && v.r === x.reu.r && v.c === x.c.c);
+  const sures = aVenir.filter(estSure);
+  if (S && S.courses) h += `<div class="carte" style="border-color:var(--vert)"><b>🔒 Courses sûres</b> — le n°1 Yanis est aussi le favori net du marché.<div class="sous">Vrai bilan depuis le ${S.depuis.split("-").reverse().join("/")} (pronostics figés avant le départ) : sur ${S.courses} courses sûres, le n°1 a <b>gagné ${Math.round(100 * S.gagne_pct)} %</b> du temps et a été <b>placé ${Math.round(100 * S.place_pct)} %</b> (toutes courses : environ 32 % et 60 %). Ce n'est jamais une garantie.</div></div>`;
+  if (sures.length) h += `<h2>🔒 Courses sûres à venir (${sures.length})</h2>` + sures.map(x => carteCourse(x.c, x.reu, true, false)).join("");
   if (aVenir.length) {
     h += `<h2>À venir (${aVenir.length})</h2>` + aVenir.map((x, i) => carteCourse(x.c, x.reu, true, i === 0)).join("");
   } else {
@@ -369,13 +373,13 @@ function vueSport() {
   const b = f.banc_essai;
   const fiable = b.paris >= 100 && b.roi > 0;
   h += `<div class="bandeau" style="${fiable ? "background:#123222;border-color:#2a6b45;color:#bff0d0" : ""}">
-    <b>Double filtre :</b> plus de ${Math.round(100 * f.filtre.proba)} % de chances <b>et</b> une cote qui paie au moins ${Math.round(100 * f.filtre.value)} % de plus que le risque.<br>
+    <b>Filtre :</b> ${f.filtre.value == null ? `au moins ${Math.round(100 * f.filtre.proba)} % de chances, en croisant l'avis du marché (${Math.round(100 * (f.filtre.poids_marche || 0.7))} %) et le modèle Yanis` : `plus de ${Math.round(100 * f.filtre.proba)} % de chances <b>et</b> une cote qui paie au moins ${Math.round(100 * f.filtre.value)} % de plus que le risque`}.<br>
     Banc d'essai sur 12 mois (sans voir l'avenir) : ${b.paris} paris, ${b.reussite != null ? Math.round(100 * b.reussite) : "–"} % gagnés, rentabilité
     <b class="${(b.roi || 0) >= 0 ? "pos" : "neg"}">${b.roi != null ? (100 * b.roi).toFixed(1) + " %" : "–"}</b> aux cotes de clôture.
     ${fiable ? "" : "<br><b>Mode observation</b> tant que la rentabilité n'est pas positive sur assez de paris."}</div>`;
   const sel = f.a_venir.filter(m => m.selections.length);
   h += `<h2>Sélections du filtre (${sel.length})</h2>`;
-  h += sel.length ? sel.map(m => carteMatch(m, true)).join("") : `<div class="carte sous">Aucun match ne passe le double filtre pour l'instant. C'est normal : Yanis préfère passer son tour.</div>`;
+  h += sel.length ? sel.map(m => carteMatch(m, true)).join("") : `<div class="carte sous">Aucun match ne passe le filtre pour l'instant. C'est normal : Yanis préfère passer son tour.</div>`;
   h += `<h2>Tous les matchs analysés (${f.a_venir.length})</h2>`;
   let jour = "";
   for (const m of f.a_venir) {
@@ -414,7 +418,7 @@ function carteMatch(m, detail) {
   for (const s of m.selections) {
     h += `<div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:#2b2410;border:1px solid #5a4a1a">
       <b>${MARCHE_NOM[s.marche] || esc(s.marche)}</b> · Yanis ${pct(s.proba)} · cote ${s.cote.toFixed(2)}${s.meilleure_cote ? ` (meilleure ${s.meilleure_cote.toFixed(2)})` : ""}
-      <span class="badge b-value">value +${Math.round(100 * s.value)} %</span></div>`;
+      ${s.value > 0 ? `<span class="badge b-value">value +${Math.round(100 * s.value)} %</span>` : ""}</div>`;
   }
   return h + `</div>`;
 }
@@ -447,7 +451,7 @@ function sportGains() {
   const g = f.gains;
   return `<h2>Sport : si tu avais joué (football, ${g.jours} j)</h2>
     <div class="carte">
-      <div class="sous">1 € sur chaque pari du double filtre, aux cotes de clôture. La vérité sur l'argent, sans miser.</div>
+      <div class="sous">1 € sur chaque pari du filtre, aux cotes de clôture. La vérité sur l'argent, sans miser.</div>
       <div style="margin-top:8px">Misé <b>${Math.round(g.total_mise)} €</b> · récupéré <b>${g.total_retour.toFixed(0)} €</b> ·
         bilan <b class="${g.total_net >= 0 ? "pos" : "neg"}">${g.total_net >= 0 ? "+" : ""}${g.total_net.toFixed(1)} €</b>
         (${g.roi != null ? (100 * g.roi).toFixed(1) + " %" : "–"})</div>
@@ -464,7 +468,7 @@ function bandeauBanc(b, nomMatchs) {
   const ok = fiabiliteSport(b);
   return `<div class="bandeau" style="${ok ? "background:#123222;border-color:#2a6b45;color:#bff0d0" : ""}">
     Banc d'essai (chaque ${nomMatchs} prédit avant son résultat) : le favori de Yanis gagne <b>${b.reussite_favori != null ? Math.round(100 * b.reussite_favori) : "–"} %</b> du temps sur ${b.matchs} ${nomMatchs}s.<br>
-    Paris du double filtre : ${b.paris}${b.paris ? `, ${Math.round(100 * b.reussite_paris)} % gagnés, rentabilité <b class="${b.roi >= 0 ? "pos" : "neg"}">${(100 * b.roi).toFixed(1)} %</b>` : " (pas encore assez de cotes en historique)"}.
+    Paris du filtre : ${b.paris}${b.paris ? `, ${Math.round(100 * b.reussite_paris)} % gagnés, rentabilité <b class="${b.roi >= 0 ? "pos" : "neg"}">${(100 * b.roi).toFixed(1)} %</b>` : " (pas encore assez de cotes en historique)"}.
     ${ok ? "" : "<br><b>Mode observation</b> : pas encore assez de preuves pour miser."}</div>`;
 }
 

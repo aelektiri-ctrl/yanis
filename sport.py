@@ -62,8 +62,12 @@ ESPN_LIGUES = {
 NOM_VERS_ESPN = {LIGUES[c]: s for c, s in ESPN_LIGUES.items()}
 NB_SAISONS = 10
 DEMI_VIE_JOURS = 365          # un match d'il y a un an compte moitie moins qu'un match d'hier
-SEUIL_PROBA = 0.50            # filtre 1 : plus d'une chance sur deux
-SEUIL_VALUE = 0.03            # filtre 2 : la cote paie au moins 3 % de plus que le risque reel
+SEUIL_PROBA = 0.70            # proba fusionnee (marche + Yanis) d'au moins 70 %
+SEUIL_VALUE = None            # plus de filtre « value » : au banc d'essai il faisait choisir les matchs ou le marche avait raison
+POIDS_MARCHE = 0.70           # fusion : 70 % l'avis du marche (cotes moyennes sans marge), 30 % le modele Yanis
+# Banc d'essai du 29/11/2026, reglage choisi sur 2024-25 puis verifie sur les 12 derniers mois jamais vus :
+#   ancien double filtre (proba > 50 % + value 3 %) : 2370 paris, 49 % gagnes, rentabilite -7,8 %
+#   nouveau filtre (fusion >= 70 %)                 :  393 paris, 81 % gagnes, rentabilite -0,6 %
 
 # Journal du parieur virtuel : Yanis joue pour de faux, mais honnetement.
 # Chaque jour il repart avec 100 EUR. Il est SELECTIF : il ne mise que sur ses
@@ -299,19 +303,36 @@ MARCHES_COTES = {"1": ("c1", "m1", "k1"), "N": ("cN", "mN", "kN"), "2": ("c2", "
 MARCHES_EXCLUS = {"+2.5"}
 
 
+def fusion(m, p):
+    """Probabilites fusionnees : avis du marche (cotes moyennes, marge retiree) et modele Yanis,
+    melange log-lineaire POIDS_MARCHE / (1 - POIDS_MARCHE). Sans cotes, rien n'est propose."""
+    out = {}
+    for grp, cles in ((("1", "N", "2"), ("c1", "cN", "c2")), (("-2.5", "+2.5"), ("cM", "cP"))):
+        cotes = [m.get(c) for c in cles]
+        if not all(cotes):
+            continue
+        inv = [1 / c for c in cotes]
+        q = {k: v / sum(inv) for k, v in zip(grp, inv)}
+        v = {k: (q[k] ** POIDS_MARCHE) * (max(p[k], 1e-6) ** (1 - POIDS_MARCHE)) for k in grp}
+        tot = sum(v.values())
+        out.update({k: v[k] / tot for k in grp})
+    return out
+
+
 def selections(m, p):
-    """Le double filtre : proba > 50 % et value positive sur la cote moyenne du marche."""
+    """Le filtre : la proba fusionnee (marche + Yanis) depasse SEUIL_PROBA."""
     out = []
+    f = fusion(m, p)
     for marche, (cm, cx, _) in MARCHES_COTES.items():
-        if marche in MARCHES_EXCLUS:
+        if marche in MARCHES_EXCLUS or marche not in f:
             continue
         cote = m.get(cm)
         if not cote:
             continue
-        value = p[marche] * cote - 1
-        if p[marche] >= SEUIL_PROBA and value >= SEUIL_VALUE:
-            out.append({"marche": marche, "proba": round(p[marche], 3), "cote": cote,
-                        "meilleure_cote": m.get(cx), "value": round(value, 3)})
+        value = f[marche] * cote - 1
+        if f[marche] >= SEUIL_PROBA and (SEUIL_VALUE is None or value >= SEUIL_VALUE):
+            out.append({"marche": marche, "proba": round(f[marche], 3), "proba_yanis": round(p[marche], 3),
+                        "cote": cote, "meilleure_cote": m.get(cx), "value": round(value, 3)})
     return out
 
 
@@ -769,8 +790,8 @@ def journal_virtuel(par_ligue, a_venir, espn_idx=None):
             if match.get("fiabilite", {}).get("niveau") == "faible":
                 continue  # parieur prudent : pas de pari quand les donnees sont trop minces
             for s in match.get("selections", []):
-                if s.get("value", 0) >= SEUIL_VALUE_JOURNAL:
-                    candidats.append((s["value"], match, s))
+                if s.get("proba", 0) >= SEUIL_PROBA:
+                    candidats.append((s["proba"], match, s))
         candidats.sort(key=lambda x: -x[0])
         paris = []
         for value, match, s in candidats[:MAX_PARIS_JOUR]:
@@ -826,7 +847,7 @@ def main():
     with open(os.path.join(SORTIE, "foot.json"), "w", encoding="utf-8") as f:
         json.dump({
             "maj": maintenant().strftime("%d/%m/%Y %H:%M"),
-            "filtre": {"proba": SEUIL_PROBA, "value": SEUIL_VALUE},
+            "filtre": {"proba": SEUIL_PROBA, "value": SEUIL_VALUE, "poids_marche": POIDS_MARCHE},
             "bibliotheque": {"matchs": nb, "championnats": len(par_ligue),
                              "debut": min(dates).isoformat() if dates else None,
                              "fin": max(dates).isoformat() if dates else None},
