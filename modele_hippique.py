@@ -965,6 +965,9 @@ def memoriser_pronos(prono):
             memo[cle] = {"top": [k["num"] for k in c["classement"][:4]],
                          "fautes": {str(k["num"]): k.get("p_faute", 0) for k in c["classement"]},
                          "cotes": {str(k["num"]): k.get("cote") for k in c["classement"]},
+                         # probabilites figees avant le depart : permettent de verifier en reel, sans miser, les strategies « value »
+                         "p": {str(k["num"]): k.get("p_gagnant") for k in c["classement"]},
+                         "pp": {str(k["num"]): k.get("p_place") for k in c["classement"]},
                          "loups": [o["num"] for o in (c.get("outsiders") or [])],
                          "raisons_loups": {str(o["num"]): o["raisons"] for o in (c.get("outsiders") or [])},
                          "desordre": c.get("desordre")}
