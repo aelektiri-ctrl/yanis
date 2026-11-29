@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Turf Analyste</title>
-<meta name="theme-color" content="#0c0d10" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#0c0d10" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1f4b">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4"><link rel="icon" href="icon-192.png?v=4">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -175,12 +175,47 @@ h2{color:#e7d3a1!important;border-bottom:1px solid rgba(201,169,97,.25)!importan
 button{background:#14161b;color:#d6cfbf;border-color:rgba(201,169,97,.25)}
 #sheet{background:#0c0d10!important}.jeu{background:#16181d!important;border-color:rgba(201,169,97,.2)!important}
 .mk b,b{color:inherit}
+
+/* ===== Thème « Pro clair » (v67) : clair, net, couleurs bien distinctes ===== */
+:root{--bg:#f3f5f9;--surface:#ffffff;--surface2:#f7f9fc;--raise:#eef2f8;--line:#e1e6ef;--line2:#c9d2e0;--ink:#0f172a;--ink2:#1f2a44;--mute:#5b6577;
+--accent:#1d4ed8;--accent-ink:#ffffff;--accent-soft:rgba(29,78,216,.08);--good:#0f9d58;--good-soft:rgba(15,157,88,.10);--bad:#d92d20;--bad-soft:rgba(217,45,32,.09);--warn:#d97706;--warn-soft:rgba(217,119,6,.12);
+--gold:#b7862b;--sec:#0f9d58;--fort:#1d4ed8;--doute:#667085;--chip:#ffffff;--r:12px}
+body{background:#f3f5f9!important;color:#0f172a}
+header{background:linear-gradient(135deg,#0b1f4b 0%,#1d4ed8 100%)!important;box-shadow:0 4px 18px rgba(11,31,75,.25)!important;border-bottom:0!important}
+header h1{color:#ffffff!important;text-transform:none!important;letter-spacing:.2px!important;font-size:18px!important;font-family:"Inter",-apple-system,"Segoe UI",Roboto,sans-serif!important;font-weight:800!important}
+header h1 span{color:#ffd166!important;font-weight:800!important}header h1 small{color:rgba(255,255,255,.75)!important}
+header button{background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.35)!important;color:#ffffff!important}
+.status,#upd{color:rgba(255,255,255,.85)!important}
+.modes{border-top:1px solid rgba(255,255,255,.2)!important}
+.modes button{color:rgba(255,255,255,.72)!important;font-weight:600!important}
+.modes button.on{color:#ffffff!important;border-bottom:3px solid #ffd166!important}
+nav button{color:rgba(255,255,255,.72)!important}nav button.on{color:#ffffff!important;border-color:#ffd166!important}
+.card{background:#ffffff!important;border:1px solid #e1e6ef!important;border-radius:12px!important;box-shadow:0 1px 3px rgba(15,23,42,.06),0 6px 16px rgba(15,23,42,.05)!important;color:#0f172a}
+.card.pn.good{box-shadow:inset 4px 0 0 #0f9d58,0 6px 16px rgba(15,23,42,.05)!important}
+.card.pn.bad{box-shadow:inset 4px 0 0 #d92d20,0 6px 16px rgba(15,23,42,.05)!important}
+.card.pn.wolfc,.card.vcard{box-shadow:inset 4px 0 0 #d97706,0 6px 16px rgba(15,23,42,.05)!important}
+.card.is-live{border-color:#d92d20!important}
+h2{color:#0b1f4b!important;font-family:"Inter",-apple-system,"Segoe UI",Roboto,sans-serif!important;font-weight:800!important;font-size:16px!important;letter-spacing:0!important;text-transform:none!important;border-bottom:2px solid #1d4ed8!important;display:inline-block;padding-bottom:4px}
+.ttl,.big{color:#0f172a!important}.mute{color:#5b6577!important}
+.ok{color:#0f9d58!important}.ko{color:#d92d20!important}.warn{color:#d97706!important}
+.SEC{color:#0f9d58!important}.FORT{color:#1d4ed8!important}.DOUTE{color:#667085!important}.LOUP{color:#d97706!important}
+.badge{border-width:1.5px!important;font-weight:700!important}
+.chips button{background:#ffffff!important;border:1px solid #c9d2e0!important;color:#1f2a44!important}
+.chips button.on,.hn.b,button.primary{background:#1d4ed8!important;border-color:#1d4ed8!important;color:#ffffff!important}
+button{background:#ffffff;color:#1f2a44;border-color:#c9d2e0}
+#sheet{background:#f3f5f9!important}.jeu{background:#ffffff!important;border-color:#e1e6ef!important}.jeu.main{border-color:#1d4ed8!important;box-shadow:inset 4px 0 0 #1d4ed8!important}
+.hn{background:#eef2f8!important;border-color:#c9d2e0!important;color:#0f172a!important}
+.wolf{background:#fff7ed!important;border-color:#fed7aa!important;color:#7c2d12!important}
+.lprop{background:#eff4ff!important;color:#0f172a!important}
+.vgrid div,.kpis div{background:#f7f9fc!important;border-color:#e1e6ef!important}
+.meter,.bar{background:#e1e6ef!important}.meter i,.simbar i{background:#1d4ed8!important}.bar i{background:#ffd166!important}
+.mk b,b{color:inherit}
 </style>
 </head>
 <body>
 <header>
   <div class="top">
-    <h1>Turf <span>Analyste</span> <small style="font-size:11px;font-weight:700">v66</small></h1>
+    <h1>Turf <span>Analyste</span> <small style="font-size:11px;font-weight:700">v67</small></h1>
     <div class="datebar"><button id="bell" aria-label="Alertes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><b id="bellN"></b></button><button id="prev" aria-label="Jour précédent">‹</button><button id="today">Auj.</button><button id="next" aria-label="Jour suivant">›</button></div>
   </div>
   <div class="status"><span id="st">Prêt</span><span id="upd"></span></div>
@@ -2164,7 +2199,7 @@ async function loadDayY(full){
     var names=['aujourdhui','demain','hier'];
     for(var i=0;i<names.length;i++){var n=names[i];if(!full&&n!=='aujourdhui'&&YD.files[n])continue;try{var j=await yFetch(n+'.json');YD.files[n]=j}catch(e){if(n==='aujourdhui')throw e}setProg(.1+.25*(i+1))}
     if(!YD.ent)try{var re=await fetch('entourage.json',{cache:'no-store'});if(re.ok)YD.ent=await re.json()}catch(e){}
-    if(!YD.banc)try{var hv=await yFetch('hippique_v2.json');YD.banc=hv.banc_essai;YD.bancMaj=hv.banc_fait_le}catch(e){}
+    if(!YD.banc)try{var hv=await yFetch('hippique_v2.json');YD.banc=hv.banc_essai;YD.bancMaj=hv.banc_fait_le;YD.sures=hv.sures;YD.coursesV2=hv.courses||[]}catch(e){}
     var want=ymdDash(S.date),src=null;
     Object.keys(YD.files).forEach(function(n){if(YD.files[n]&&YD.files[n].date===want)src=YD.files[n]});
     if(!src){S.prog={reunions:[]};S.an={};throw new Error('Seuls hier, aujourd\'hui et demain sont disponibles.')}
@@ -2646,10 +2681,14 @@ function cpBtn(t){t=String(t).replace(/ \(\d+ %\)/g,'');return ' <button class="
 function courseTxt(x){return 'R'+x.r.numOfficiel+'C'+x.c.numOrdre+' '+x.r.hippodrome.libelleCourt+' '+hhmm(x.c.heureDepart)}
 /* ===== Aujourd'hui : tableau de bord ===== */
 function viewJour(){
-  var now=Date.now(),h='<div class="card" style="border-left:4px solid #b8955a"><div class="ttl">📊 Aujourd\'hui</div><div class="mute" style="margin-top:4px">Les meilleurs paris du jour, sport par sport. Chaque chance est mesurée (pas devinée) et la fiabilité vient du bilan réel. Touche une carte pour le détail.</div></div>';
+  var now=Date.now(),h='<div class="card" style="border-left:4px solid #1d4ed8"><div class="ttl">📊 Aujourd\'hui</div><div class="mute" style="margin-top:4px">Les meilleurs paris du jour, sport par sport. Chaque chance est mesurée (pas devinée) et la fiabilité vient du bilan réel. Touche une carte pour le détail.</div></div>';
   var T=(SP.shB&&SP.shB.total)||null;
   if(T)h+='<div class="card"><div class="ttl">Fiabilité réelle depuis le '+new Date(SP.shB.depuis).toLocaleDateString('fr-FR')+'</div><div class="mk"><span>Favoris annoncés à 70 % et plus</span><b>'+T.w70+' gagnés sur '+T.n70+' (attendus '+Math.round(T.a70)+')</b></div><div class="mk"><span>Tous les favoris</span><b>'+T.fav+' sur '+T.n+' (attendus '+Math.round(T.att)+')</b></div></div>';
   // courses
+  try{var SU=YD.sures,LS=(YD.coursesV2||[]).filter(function(v){return v.sure});
+    if(SU&&SU.courses){var td=new Date().toISOString().slice(0,10);var aj=LS.filter(function(v){return v.date===td});
+      h+='<div class="card pn good"><div class="ttl" style="color:#0f9d58">🔒 Courses sûres du jour</div><div class="mute" style="margin:4px 0 6px">Le n°1 Yanis est aussi le favori net du marché (cote 2 ou moins). Vrai bilan depuis le '+SU.depuis.split('-').reverse().join('/')+' : <b style="color:#0f9d58">'+Math.round(100*SU.gagne_pct)+' % gagnant</b>, <b style="color:#1d4ed8">'+Math.round(100*SU.place_pct)+' % placé</b> sur '+SU.courses+' courses (toutes courses : ~32 % et ~60 %). Jamais une garantie.</div>'+
+        (aj.length?aj.map(function(v){var n=v.classement[0];return '<div class="mk"><span>R'+v.r+'C'+v.c+' · n°'+n.num+' '+esc(n.nom||'')+'</span><b>cote '+(n.cote||'?')+'</b></div>'}).join(''):'<div class="mute">Pas de course sûre pour l’instant aujourd’hui.</div>')+'</div>'}}catch(e){}
   var P=pointsTurf();h+='<h2>🏇 Courses</h2>';h+='<div class="mute" style="margin:-4px 0 8px">Sélections en <b>trot attelé uniquement</b> : c\'est la seule discipline où l\'appli a battu les cotes sur des milliers de courses. Plat et obstacle restent affichés dans Courses, pour information.</div>';
   if(!allCourses().length)h+='<div class="card mute">Programme des courses en chargement…</div>';
   else{
