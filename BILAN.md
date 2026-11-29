@@ -1,6 +1,6 @@
 # Bilan de la bibliotheque de Yanis
 
-Mis a jour le 29/11/2026 a 13:42.
+Mis a jour le 29/11/2026 a 14:10.
 
 | | |
 |---|---|
@@ -9,9 +9,9 @@ Mis a jour le 29/11/2026 a 13:42.
 | Reunions | 24764 |
 | Courses | 169980 |
 | Partants | 2029395 |
-| Rapports | 2606754 |
-| Partants avec cote finale | 1715096 |
-| Partants avec place a l'arrivee | 1646392 |
+| Rapports | 2606847 |
+| Partants avec cote finale | 1715127 |
+| Partants avec place a l'arrivee | 1646446 |
 
 ## Courses par discipline
 
@@ -39,7 +39,7 @@ Mis a jour le 29/11/2026 a 13:42.
 | D. THOMAIN | 11840 | 1410 | 11.9 | 32.0 |
 | C. DEMURO | 10283 | 1375 | 13.4 | 36.4 |
 | F. NIVARD | 11681 | 1274 | 10.9 | 32.8 |
-| B. ROCHARD | 10484 | 1247 | 11.9 | 33.3 |
+| B. ROCHARD | 10485 | 1247 | 11.9 | 33.3 |
 | J. M. BAZIRE | 4422 | 1106 | 25.0 | 46.2 |
 | PC. BOUDOT | 5723 | 1031 | 18.0 | 44.2 |
 | D. BEKAERT | 6904 | 1021 | 14.8 | 38.9 |
