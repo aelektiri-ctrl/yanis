@@ -804,6 +804,54 @@ def journal_virtuel(par_ligue, a_venir, espn_idx=None):
         _recap_jour(info)
         jours[cle] = info
 
+    # 3. Combiné du jour (en test) : les 2 paris 1N2 les plus probables (fusion >= 70 %), à la meilleure cote
+    C = J.setdefault("combines", {})
+    for djour, cb in C.items():
+        if cb.get("statut") != "en_attente":
+            continue
+        for leg in cb["legs"]:
+            if leg.get("statut") in ("gagne", "perdu"):
+                continue
+            m = res_idx.get((leg["date_match"], leg["dom"], leg["ext"]))
+            r = (m["bd"], m["be"]) if m else espn_chercher(espn_idx or {}, leg["date_match"], leg["dom"], leg["ext"])
+            if r:
+                leg["statut"] = "gagne" if resultat_marche({"bd": r[0], "be": r[1]}, leg["marche"]) else "perdu"
+                leg["score_reel"] = f"{r[0]}-{r[1]}"
+        st = [l.get("statut") for l in cb["legs"]]
+        if "perdu" in st:
+            cb["statut"], cb["retour"] = "perdu", 0.0
+        elif all(x == "gagne" for x in st):
+            cb["statut"], cb["retour"] = "gagne", round(cb["mise"] * cb["cote"], 2)
+        elif (auj - dt.date.fromisoformat(djour)).days > 7:
+            cb["statut"], cb["retour"] = "annule", 0.0
+    if cle not in C:
+        cand, vus = [], set()
+        for match in a_venir:
+            if match.get("date") != cle or match.get("fiabilite", {}).get("niveau") == "faible":
+                continue
+            for s in match.get("selections", []):
+                if s["marche"] in ("1", "N", "2") and s.get("proba", 0) >= SEUIL_PROBA:
+                    cand.append((s["proba"], match, s))
+        cand.sort(key=lambda x: -x[0])
+        legs = []
+        for p_, match, s in cand:
+            k = (match["dom"], match["ext"])
+            if k in vus:
+                continue
+            vus.add(k)
+            legs.append({"date_match": match["date"], "heure": match.get("heure"), "ligue": match["ligue"],
+                         "dom": match["dom"], "ext": match["ext"], "marche": s["marche"], "proba": s["proba"],
+                         "cote": s.get("meilleure_cote") or s["cote"], "statut": "en_attente"})
+            if len(legs) == 2:
+                break
+        if len(legs) == 2:
+            cote = round(legs[0]["cote"] * legs[1]["cote"], 2)
+            C[cle] = {"legs": legs, "cote": cote, "proba": round(legs[0]["proba"] * legs[1]["proba"], 3),
+                      "mise": MISE_PARI, "statut": "en_attente", "retour": 0.0}
+    fin = [c for c in C.values() if c.get("statut") in ("gagne", "perdu")]
+    J["combines_bilan"] = {"joues": len(fin), "gagnes": sum(c["statut"] == "gagne" for c in fin),
+                           "mise": sum(c["mise"] for c in fin), "retour": round(sum(c["retour"] for c in fin), 2)}
+
     J["jours"] = jours
     J["maj"] = maintenant().strftime("%d/%m/%Y %H:%M")
     J["resume"] = _resume_global(jours)

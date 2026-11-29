@@ -515,7 +515,18 @@ function vueJournal() {
   if (!J || !J.resume) return `<div class="vide">Le journal de Yanis démarre au prochain passage.</div>`;
   const r = J.resume;
   const pos = r.total_net >= 0;
-  let h = `<div class="bandeau"><b>🎯 Le pari virtuel de Yanis.</b> Chaque jour, 100 € pour de faux. Il est sélectif : deux coups par jour au maximum, et quand rien ne vaut vraiment le coup, il ne joue pas. Le soir, on solde avec les vrais résultats. Rien de truqué : sur la durée, ce compteur va sûrement baisser, et c'est justement la preuve, jour après jour, qu'on gagne rarement sur la longueur.</div>`;
+  const MK = {"1": "victoire domicile", "N": "match nul", "2": "victoire extérieur"};
+  const CB = J.combines || {}, cbJ = Object.entries(CB).sort((a, b) => b[0].localeCompare(a[0])), CBB = J.combines_bilan || {};
+  let hc = "";
+  if (cbJ.length) {
+    const [d0, c0] = cbJ[0];
+    hc = `<div class="carte" style="border-color:var(--or)"><h3>🎯 Combiné du jour <span class="badge b-value">en test</span></h3>
+      <div class="sous">Les 2 paris les plus sûrs du jour (au moins 70 % chacun), joués à la meilleure cote. Sur les 12 derniers mois, ce type de combiné a gagné environ 2 fois sur 3, avec un bilan proche de zéro : on le suit en réel avant d'y croire.</div>
+      ${c0.legs.map(l => `<div style="padding:6px 0;border-top:1px solid var(--ligne)"><b>${esc(l.dom)} – ${esc(l.ext)}</b> · ${MK[l.marche] || l.marche} · cote ${l.cote} ${l.statut === "gagne" ? "✅" : l.statut === "perdu" ? "❌" : "⏳"}<div class="sous">${esc(l.ligue)} · ${l.heure || ""} · ${Math.round(100 * l.proba)} %</div></div>`).join("")}
+      <div style="margin-top:6px"><b>Cote combinée ${c0.cote}</b> · chance ${Math.round(100 * c0.proba)} % · ${d0.split("-").reverse().join("/")}</div>
+      ${CBB.joues ? `<div class="sous" style="margin-top:6px">Bilan réel : ${CBB.gagnes} gagnés sur ${CBB.joues} · <b class="${CBB.retour >= CBB.mise ? "pos" : "neg"}">${(CBB.retour - CBB.mise >= 0 ? "+" : "") + (CBB.retour - CBB.mise).toFixed(2)} €</b> pour ${CBB.mise} € misés (virtuels)</div>` : `<div class="sous" style="margin-top:6px">Bilan réel : premiers résultats dans quelques jours.</div>`}</div>`;
+  }
+  let h = hc + `<div class="bandeau"><b>🎯 Le pari virtuel de Yanis.</b> Chaque jour, 100 € pour de faux. Il est sélectif : deux coups par jour au maximum, et quand rien ne vaut vraiment le coup, il ne joue pas. Le soir, on solde avec les vrais résultats. Rien de truqué : sur la durée, ce compteur va sûrement baisser, et c'est justement la preuve, jour après jour, qu'on gagne rarement sur la longueur.</div>`;
   h += `<div class="carte">
     <div style="display:flex;justify-content:space-between;align-items:flex-start">
       <div><div class="sous">Capital cumulé (si les jours s'enchaînaient)</div>
