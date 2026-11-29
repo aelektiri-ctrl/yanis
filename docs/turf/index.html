@@ -210,12 +210,34 @@ button{background:#ffffff;color:#1f2a44;border-color:#c9d2e0}
 .vgrid div,.kpis div{background:#f7f9fc!important;border-color:#e1e6ef!important}
 .meter,.bar{background:#e1e6ef!important}.meter i,.simbar i{background:#1d4ed8!important}.bar i{background:#ffd166!important}
 .mk b,b{color:inherit}
+
+/* ===== v68 : corps bleu marine assorti à l'en-tête (ni trop blanc, ni noir) ===== */
+:root{--bg:#1b2d52;--surface:#243a66;--surface2:#2a4372;--raise:#2f4a7d;--line:#38558a;--line2:#4a6aa3;--ink:#f3f6fc;--ink2:#dbe4f5;--mute:#b3c2de;
+--accent:#ffd166;--accent-ink:#0b1f4b;--accent-soft:rgba(255,209,102,.14);--good:#34d399;--bad:#f87171;--warn:#fbbf24;--sec:#34d399;--fort:#7cb6ff;--doute:#b3c2de;--chip:#243a66}
+body{background:linear-gradient(180deg,#1d3260 0%,#16264a 100%) fixed!important;color:#f3f6fc}
+.card{background:#243a66!important;border:1px solid #38558a!important;color:#f3f6fc;box-shadow:0 6px 18px rgba(5,15,40,.35)!important}
+.card.pn.good{box-shadow:inset 4px 0 0 #34d399,0 6px 18px rgba(5,15,40,.35)!important}
+.card.pn.bad{box-shadow:inset 4px 0 0 #f87171,0 6px 18px rgba(5,15,40,.35)!important}
+.card.pn.wolfc,.card.vcard{box-shadow:inset 4px 0 0 #fbbf24,0 6px 18px rgba(5,15,40,.35)!important}
+h2{color:#ffd166!important;border-bottom:2px solid #ffd166!important}
+.ttl,.big{color:#ffffff!important}.mute,.foot{color:#b3c2de!important}
+.ok,.SEC{color:#34d399!important}.ko{color:#f87171!important}.warn,.LOUP{color:#fbbf24!important}.FORT{color:#7cb6ff!important}.DOUTE{color:#b3c2de!important}
+.chips button,button{background:#2a4372!important;border-color:#4a6aa3!important;color:#f3f6fc!important}
+.chips button.on,.hn.b,button.primary{background:#ffd166!important;border-color:#ffd166!important;color:#0b1f4b!important}
+header button{background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.35)!important;color:#fff!important}
+#sheet{background:#1b2d52!important}.jeu{background:#243a66!important;border-color:#38558a!important}.jeu.main{border-color:#ffd166!important;box-shadow:inset 4px 0 0 #ffd166!important}
+.hn{background:#2f4a7d!important;border-color:#4a6aa3!important;color:#fff!important}
+.wolf{background:rgba(251,191,36,.14)!important;border-color:rgba(251,191,36,.5)!important;color:#fde68a!important}
+.lprop{background:rgba(124,182,255,.14)!important;color:#f3f6fc!important}
+.vgrid div,.kpis div{background:#2a4372!important;border-color:#38558a!important}
+.meter{background:#38558a!important}.meter i,.simbar i{background:#ffd166!important}
+.card [style*="#0f9d58"]{color:#34d399!important}.card [style*="#1d4ed8"]{color:#7cb6ff!important}
 </style>
 </head>
 <body>
 <header>
   <div class="top">
-    <h1>Turf <span>Analyste</span> <small style="font-size:11px;font-weight:700">v67</small></h1>
+    <h1>Turf <span>Analyste</span> <small style="font-size:11px;font-weight:700">v68</small></h1>
     <div class="datebar"><button id="bell" aria-label="Alertes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><b id="bellN"></b></button><button id="prev" aria-label="Jour précédent">‹</button><button id="today">Auj.</button><button id="next" aria-label="Jour suivant">›</button></div>
   </div>
   <div class="status"><span id="st">Prêt</span><span id="upd"></span></div>
