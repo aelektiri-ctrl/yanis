@@ -1,6 +1,6 @@
 # Bilan de la bibliotheque de Yanis
 
-Mis a jour le 01/12/2026 a 05:36.
+Mis a jour le 01/12/2026 a 05:50.
 
 | | |
 |---|---|
@@ -10,7 +10,7 @@ Mis a jour le 01/12/2026 a 05:36.
 | Courses | 170073 |
 | Partants | 2030491 |
 | Rapports | 2608500 |
-| Partants avec cote finale | 1715884 |
+| Partants avec cote finale | 1715896 |
 | Partants avec place a l'arrivee | 1647741 |
 
 ## Courses par discipline
