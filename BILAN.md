@@ -1,6 +1,6 @@
 # Bilan de la bibliotheque de Yanis
 
-Mis a jour le 01/12/2026 a 17:13.
+Mis a jour le 01/12/2026 a 17:35.
 
 | | |
 |---|---|
@@ -9,9 +9,9 @@ Mis a jour le 01/12/2026 a 17:13.
 | Reunions | 24778 |
 | Courses | 170082 |
 | Partants | 2030599 |
-| Rapports | 2608911 |
+| Rapports | 2608938 |
 | Partants avec cote finale | 1716210 |
-| Partants avec place a l'arrivee | 1647947 |
+| Partants avec place a l'arrivee | 1647956 |
 
 ## Courses par discipline
 
@@ -36,7 +36,7 @@ Mis a jour le 01/12/2026 a 17:13.
 | M. BARZALONA | 9254 | 1617 | 17.5 | 44.6 |
 | M. MOTTIER | 10638 | 1435 | 13.5 | 32.6 |
 | D. THOMAIN | 11845 | 1412 | 11.9 | 32.0 |
-| C. SOUMILLON | 8214 | 1411 | 17.2 | 44.6 |
+| C. SOUMILLON | 8215 | 1411 | 17.2 | 44.6 |
 | C. DEMURO | 10283 | 1375 | 13.4 | 36.4 |
 | F. NIVARD | 11684 | 1274 | 10.9 | 32.8 |
 | B. ROCHARD | 10500 | 1252 | 11.9 | 33.4 |
