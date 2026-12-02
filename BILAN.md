@@ -1,25 +1,25 @@
 # Bilan de la bibliotheque de Yanis
 
-Mis a jour le 02/12/2026 a 23:52.
+Mis a jour le 03/12/2026 a 00:19.
 
 | | |
 |---|---|
-| Jours collectes | 3670 (dont 1 sans course) |
-| Periode | 2016-11-16 au 2026-12-03 |
-| Reunions | 24784 |
-| Courses | 170132 |
-| Partants | 2031149 |
+| Jours collectes | 3671 (dont 1 sans course) |
+| Periode | 2016-11-16 au 2026-12-04 |
+| Reunions | 24791 |
+| Courses | 170184 |
+| Partants | 2031797 |
 | Rapports | 2609905 |
 | Partants avec cote finale | 1716593 |
-| Partants avec place a l'arrivee | 1648747 |
+| Partants avec place a l'arrivee | 1648767 |
 
 ## Courses par discipline
 
 | Discipline | Courses |
 |---|---|
-| ATTELE | 76082 |
-| PLAT | 68751 |
-| MONTE | 11016 |
+| ATTELE | 76108 |
+| PLAT | 68771 |
+| MONTE | 11022 |
 | HAIE | 8117 |
 | STEEPLECHASE | 5356 |
 | CROSS | 810 |
