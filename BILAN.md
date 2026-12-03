@@ -1,6 +1,6 @@
 # Bilan de la bibliotheque de Yanis
 
-Mis a jour le 03/12/2026 a 12:22.
+Mis a jour le 03/12/2026 a 12:30.
 
 | | |
 |---|---|
@@ -11,7 +11,7 @@ Mis a jour le 03/12/2026 a 12:22.
 | Partants | 2031797 |
 | Rapports | 2609984 |
 | Partants avec cote finale | 1717018 |
-| Partants avec place a l'arrivee | 1648803 |
+| Partants avec place a l'arrivee | 1648807 |
 
 ## Courses par discipline
 
@@ -33,7 +33,7 @@ Mis a jour le 03/12/2026 a 12:22.
 | A. ABRIVARD | 11259 | 1838 | 16.3 | 37.1 |
 | Y. LEBOURGEOIS | 11452 | 1820 | 15.9 | 34.2 |
 | M. ABRIVARD | 12705 | 1649 | 13.0 | 33.8 |
-| M. BARZALONA | 9258 | 1617 | 17.5 | 44.6 |
+| M. BARZALONA | 9259 | 1617 | 17.5 | 44.6 |
 | M. MOTTIER | 10645 | 1437 | 13.5 | 32.6 |
 | C. SOUMILLON | 8218 | 1413 | 17.2 | 44.6 |
 | D. THOMAIN | 11848 | 1412 | 11.9 | 32.0 |
