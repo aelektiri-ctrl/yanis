@@ -1,6 +1,6 @@
 # Bilan de la bibliotheque de Yanis
 
-Mis a jour le 03/12/2026 a 16:44.
+Mis a jour le 03/12/2026 a 16:53.
 
 | | |
 |---|---|
@@ -11,7 +11,7 @@ Mis a jour le 03/12/2026 a 16:44.
 | Partants | 2031797 |
 | Rapports | 2610312 |
 | Partants avec cote finale | 1717020 |
-| Partants avec place a l'arrivee | 1648966 |
+| Partants avec place a l'arrivee | 1648970 |
 
 ## Courses par discipline
 
@@ -42,4 +42,4 @@ Mis a jour le 03/12/2026 a 16:44.
 | B. ROCHARD | 10513 | 1254 | 11.9 | 33.4 |
 | J. M. BAZIRE | 4428 | 1108 | 25.0 | 46.2 |
 | PC. BOUDOT | 5723 | 1031 | 18.0 | 44.2 |
-| D. BEKAERT | 6907 | 1022 | 14.8 | 38.9 |
+| D. BEKAERT | 6908 | 1022 | 14.8 | 38.9 |
