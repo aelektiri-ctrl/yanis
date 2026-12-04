@@ -1,6 +1,6 @@
 # Bilan de la bibliotheque de Yanis
 
-Mis a jour le 04/12/2026 a 20:24.
+Mis a jour le 04/12/2026 a 20:34.
 
 | | |
 |---|---|
@@ -9,9 +9,9 @@ Mis a jour le 04/12/2026 a 20:24.
 | Reunions | 24799 |
 | Courses | 170255 |
 | Partants | 2032625 |
-| Rapports | 2611320 |
+| Rapports | 2611343 |
 | Partants avec cote finale | 1717561 |
-| Partants avec place a l'arrivee | 1649694 |
+| Partants avec place a l'arrivee | 1649699 |
 
 ## Courses par discipline
 
@@ -28,18 +28,18 @@ Mis a jour le 04/12/2026 a 20:24.
 
 | Nom | Courses | Victoires | % gagnant | % podium |
 |---|---|---|---|---|
-| E. RAFFIN | 16449 | 2852 | 17.3 | 41.0 |
+| E. RAFFIN | 16450 | 2852 | 17.3 | 41.0 |
 | M. GUYON | 12589 | 1974 | 15.7 | 42.2 |
 | A. ABRIVARD | 11265 | 1838 | 16.3 | 37.1 |
 | Y. LEBOURGEOIS | 11457 | 1821 | 15.9 | 34.2 |
-| M. ABRIVARD | 12714 | 1649 | 13.0 | 33.8 |
+| M. ABRIVARD | 12715 | 1649 | 13.0 | 33.8 |
 | M. BARZALONA | 9259 | 1617 | 17.5 | 44.6 |
 | M. MOTTIER | 10654 | 1438 | 13.5 | 32.6 |
 | C. SOUMILLON | 8218 | 1413 | 17.2 | 44.6 |
-| D. THOMAIN | 11854 | 1412 | 11.9 | 32.0 |
+| D. THOMAIN | 11855 | 1412 | 11.9 | 32.0 |
 | C. DEMURO | 10283 | 1375 | 13.4 | 36.4 |
 | F. NIVARD | 11691 | 1274 | 10.9 | 32.8 |
-| B. ROCHARD | 10519 | 1255 | 11.9 | 33.4 |
+| B. ROCHARD | 10520 | 1255 | 11.9 | 33.4 |
 | J. M. BAZIRE | 4430 | 1108 | 25.0 | 46.2 |
 | PC. BOUDOT | 5723 | 1031 | 18.0 | 44.2 |
 | D. BEKAERT | 6911 | 1022 | 14.8 | 38.9 |
