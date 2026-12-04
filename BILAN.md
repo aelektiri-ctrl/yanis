@@ -1,14 +1,14 @@
 # Bilan de la bibliotheque de Yanis
 
-Mis a jour le 04/12/2026 a 23:46.
+Mis a jour le 05/12/2026 a 00:09.
 
 | | |
 |---|---|
-| Jours collectes | 3672 (dont 1 sans course) |
-| Periode | 2016-11-16 au 2026-12-05 |
-| Reunions | 24799 |
-| Courses | 170255 |
-| Partants | 2032625 |
+| Jours collectes | 3673 (dont 1 sans course) |
+| Periode | 2016-11-16 au 2026-12-06 |
+| Reunions | 24809 |
+| Courses | 170333 |
+| Partants | 2033530 |
 | Rapports | 2611475 |
 | Partants avec cote finale | 1717561 |
 | Partants avec place a l'arrivee | 1649770 |
@@ -17,12 +17,12 @@ Mis a jour le 04/12/2026 a 23:46.
 
 | Discipline | Courses |
 |---|---|
-| ATTELE | 76121 |
-| PLAT | 68814 |
-| MONTE | 11026 |
-| HAIE | 8123 |
-| STEEPLECHASE | 5360 |
-| CROSS | 811 |
+| ATTELE | 76151 |
+| PLAT | 68841 |
+| MONTE | 11031 |
+| HAIE | 8131 |
+| STEEPLECHASE | 5366 |
+| CROSS | 813 |
 
 ## Drivers et jockeys qui gagnent le plus (50 courses minimum)
 
